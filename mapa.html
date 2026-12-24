@@ -41,9 +41,10 @@ function liberar(){
   var whats=document.getElementById('whats').value.replace(/\D/g,'');
   if(!nome||!email||email.indexOf('@')<0){alert('Preencha nome e e-mail válido.');return;}
   if(whats.length<10||whats.length>11){alert('Preencha o WhatsApp com DDD, só números.');return;}
-  var dados=new FormData();
+  var dados=new URLSearchParams();
   dados.append('entry.1041147302',nome); dados.append('entry.881453806',email); dados.append('entry.1700520995',whats); dados.append('entry.371359238','MAPA');
-  fetch('https://docs.google.com/forms/d/e/1FAIpQLSdXd11zfqRnb_P1Y-cfTfEoxbjiGsA6MHeLx9wVNSf6WNvTGQ/formResponse',{method:'POST',mode:'no-cors',body:dados}).catch(function(){});
+  dados.append('fvv','1'); dados.append('pageHistory','0');
+  fetch('https://docs.google.com/forms/d/e/1FAIpQLSdXd11zfqRnb_P1Y-cfTfEoxbjiGsA6MHeLx9wVNSf6WNvTGQ/formResponse',{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:dados.toString()}).catch(function(){});
   document.getElementById('cadastro').style.display='none';
   document.getElementById('entrega').style.display='block';
 }
