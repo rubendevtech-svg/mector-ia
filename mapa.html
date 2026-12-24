@@ -43,7 +43,7 @@ function liberar(){
   if(whats.length<10||whats.length>11){alert('Preencha o WhatsApp com DDD, só números.');return;}
   var dados=new FormData();
   dados.append('entry.1',nome); dados.append('entry.2',email); dados.append('entry.3',whats); dados.append('entry.4','MAPA');
-  fetch('https://docs.google.com/forms/d/e/1FAIpQLSfPs0HYOWraQip-yL-mZXefiErSKy0WpEoCFA0SE4UtDDmDFA/formResponse',{method:'POST',mode:'no-cors',body:dados}).catch(function(){});
+  fetch('https://docs.google.com/forms/d/e/1FAIpQLSdXd11zfqRnb_P1Y-cfTfEoxbjiGsA6MHeLx9wVNSf6WNvTGQ/formResponse',{method:'POST',mode:'no-cors',body:dados}).catch(function(){});
   document.getElementById('cadastro').style.display='none';
   document.getElementById('entrega').style.display='block';
 }
