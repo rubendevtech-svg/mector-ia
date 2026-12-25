@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mector IA — Guia MARKETING — instalação passo a passo</title>
+<style>
+body{font-family:Arial,sans-serif;background:#0b1020;color:#fff;margin:0;padding:24px}
+.card{max-width:480px;margin:40px auto;background:#151b33;border-radius:16px;padding:32px}
+h1{font-size:26px;line-height:1.25}
+p{color:#c7cde6;line-height:1.5}
+input{width:100%;padding:14px;margin:8px 0;border-radius:10px;border:1px solid #2b355c;background:#0b1020;color:#fff;box-sizing:border-box}
+button{width:100%;padding:16px;border:0;border-radius:10px;background:#f5c518;color:#111;font-weight:bold;font-size:16px;cursor:pointer}
+.logo{font-weight:bold;letter-spacing:2px;color:#f5c518}
+#entrega{display:none}
+a.btn{display:block;text-align:center;padding:16px;border-radius:10px;background:#f5c518;color:#111;font-weight:bold;text-decoration:none;margin-top:16px}
+</style>
+</head>
+<body>
+<div class="card">
+<div class="logo">MECTOR IA</div>
+<div id="cadastro">
+<h1>Guia MARKETING — instalação passo a passo</h1>
+<p>Preencha nome, e-mail e WhatsApp para liberar o material. Você entra na lista da Mector e recebe as próximas skills em primeira mão.</p>
+<input id="nome" placeholder="Seu nome">
+<input id="email" type="email" placeholder="Seu melhor e-mail">
+<input id="whats" type="tel" placeholder="Seu WhatsApp com DDD">
+<button onclick="liberar()">Liberar material</button>
+</div>
+<div id="entrega">
+<h1>Material liberado</h1>
+<p>Aqui entra o link do PDF interativo no Drive, com a explicação da skill, como instalar e o link clicável do repositório.</p>
+<a class="btn" href="https://drive.google.com/file/d/1lhGyUDswlivszi9OxeDAasTc2Y2J6xfh/view" id="linkDrive">Baixar o PDF</a>
+<p style="margin-top:24px">Quer a agência de vídeos completa, que pesquisa, roteiriza, edita e revisa? É o próximo passo depois desta isca.</p>
+</div>
+</div>
+<script>
+function liberar(){
+  var nome=document.getElementById('nome').value.trim();
+  var email=document.getElementById('email').value.trim();
+  var whats=document.getElementById('whats').value.replace(/\D/g,'');
+  if(!nome||!email||email.indexOf('@')<0){alert('Preencha nome e e-mail válido.');return;}
+  if(whats.length<10||whats.length>11){alert('Preencha o WhatsApp com DDD, só números.');return;}
+  var dados=new URLSearchParams();
+  dados.append('entry.1041147302',nome); dados.append('entry.881453806',email); dados.append('entry.1700520995',whats); dados.append('entry.371359238','MARKETING');
+  dados.append('fvv','1'); dados.append('pageHistory','0');
+  fetch('https://docs.google.com/forms/d/e/1FAIpQLSdXd11zfqRnb_P1Y-cfTfEoxbjiGsA6MHeLx9wVNSf6WNvTGQ/formResponse',{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:dados.toString()}).catch(function(){});
+  document.getElementById('cadastro').style.display='none';
+  document.getElementById('entrega').style.display='block';
+}
+</script>
+</body>
+</html>
